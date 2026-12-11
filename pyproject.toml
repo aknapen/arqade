@@ -34,10 +34,12 @@ dependencies = [
 # The experiments also need RelayBP, which is deliberately not listed: they use
 # the fork in the relay/ submodule (it records statistics the relay_reduction
 # experiment needs), not the relay-bp release on PyPI. Install it alongside
-# with `pip install -e relay/`.
+# with `pip install -e relay/`. beliefmatching is listed for it: relay_bp.stim
+# imports it, but the fork only asks for it under its optional `stim` extra.
 experiments = [
     "PyMatching>=2.3.0",
     "stimbposd>=0.1.0",
+    "beliefmatching>=0.2.0",
 ]
 # Only needed for the GPU engine of the experiments (--engine gpu) and
 # arqade.gpu's CUDA-Q QEC decoder plugin: Linux with an NVIDIA GPU. These are
