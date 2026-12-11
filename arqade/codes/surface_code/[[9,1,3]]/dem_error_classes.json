@@ -1,0 +1,13 @@
+{
+ "format": 1,
+ "about": "Class of each error of the circuit's detector error model, in the order of dem.flattened(): one character per error, indexing 'classes'.",
+ "classes": [
+  "time_like",
+  "bulk_space_like",
+  "spacetime_like",
+  "hook_like"
+ ],
+ "num_errors": 55,
+ "targets_sha256": "d6a8303b4501e6ce2fb1c4b1bfeb35d4c289a2252cb86f2f65dad195ae930180",
+ "errors": "1023111023102110102311102310211010231110231021101111111"
+}

@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "about": "Each predecoding primitive once: the (window round, slot) syndromes it checks, the observables it flips, its class and its priority. 'classes' lists them by class in the order software Arqade applies them; 'pipeline' (hardware Arqade) gives each stage's primitives, and 'window_masks' the window classes (window index mod period) each of them runs in, parallel to 'pipeline'.",
+ "primitives": [
+  {"syndromes": [[0, 0], [1, 0]], "observables": [], "class": "time_like", "priority": 0},
+  {"syndromes": [[0, 1], [1, 1]], "observables": [], "class": "time_like", "priority": 0},
+  {"syndromes": [[0, 2], [1, 2]], "observables": [], "class": "time_like", "priority": 0},
+  {"syndromes": [[1, 0], [1, 1]], "observables": [0], "class": "bulk_space_like", "priority": 0},
+  {"syndromes": [[1, 0], [1, 2]], "observables": [], "class": "bulk_space_like", "priority": 0},
+  {"syndromes": [[0, 2], [1, 1]], "observables": [], "class": "spacetime_like", "priority": 1},
+  {"syndromes": [[0, 1], [1, 0]], "observables": [0], "class": "spacetime_like", "priority": 0},
+  {"syndromes": [[0, 2], [1, 0]], "observables": [], "class": "spacetime_like", "priority": 0},
+  {"syndromes": [[0, 0], [1, 1], [1, 2]], "observables": [], "class": "spacetime_like", "priority": 0},
+  {"syndromes": [[0, 0], [0, 2], [1, 1]], "observables": [], "class": "spacetime_like", "priority": 0},
+  {"syndromes": [[0, 1]], "observables": [0], "class": "subset", "priority": 1},
+  {"syndromes": [[0, 2]], "observables": [], "class": "subset", "priority": 1},
+  {"syndromes": [[0, 0]], "observables": [0], "class": "subset", "priority": 0},
+  {"syndromes": [[0, 1], [0, 2]], "observables": [], "class": "subset", "priority": 0}
+ ],
+ "classes": {"time_like": [0, 1, 2], "bulk_space_like": [3, 4], "spacetime_like": [5, 6, 7, 8, 9], "hook_like": [], "subset": [10, 11, 12, 13]},
+ "pipeline": [[0, 1, 2], [4], [3], [7, 8], [6, 9], [5], [12, 13], [10, 11]],
+ "window_masks": null
+}

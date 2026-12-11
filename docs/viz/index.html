@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arqade predecoder viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Arqade predecoder viewer</h1>
+    <div class="load">
+        <label class="btn primary">Open build folder
+            <input type="file" id="dirInput" webkitdirectory multiple hidden>
+        </label>
+        <label class="btn">Open files
+            <input type="file" id="fileInput" accept=".json" multiple hidden>
+        </label>
+        <select id="instance" hidden aria-label="Instance"></select>
+        <span id="summary"></span>
+    </div>
+    <button id="helpBtn" class="help-btn" aria-controls="help" aria-expanded="true"
+            title="How to read the viewer (?)">Help</button>
+</header>
+
+<nav class="toolbar">
+    <div class="group tabs" role="tablist">
+        <button data-view="L0" class="active" title="Wires between stage registers, with the datapath around the pipeline">Registers</button>
+        <button data-view="L1" title="Syndrome wires through the predecoding primitives">Primitives</button>
+        <button data-view="L2" title="The gates of one stage">Gates</button>
+    </div>
+    <div class="group" id="stagectl" hidden>
+        <button id="prevStage" title="Previous stage (←)">‹</button>
+        <select id="stage" aria-label="Stage"></select>
+        <button id="nextStage" title="Next stage (→)">›</button>
+    </div>
+    <label class="group">Wire order
+        <select id="wires">
+            <option value="slot">slot index</option>
+            <option value="cluster">clustered</option>
+        </select>
+    </label>
+    <label class="group">Window
+        <select id="window" disabled><option value="">every window</option></select>
+    </label>
+    <label class="group" id="firectl" hidden title="Draw a line from every primitive to each observable it flips">
+        <input type="checkbox" id="showFire"> Visualize observable flips
+    </label>
+    <button class="group" id="expandAll" title="Expand every collapsed stage" disabled>Expand all stages</button>
+    <label class="group" title="Highlight a wire (p3: slot 3 of the prev round, c3: of the curr round, o0: observable 0), find a primitive by number (#12), or open a stage's gates (s4). Press Enter.">
+        Find <input type="search" id="search" placeholder="wire c5 · primitive #12 · stage s4">
+    </label>
+    <div class="group right">
+        <button id="fit" title="Fit the view">Fit</button>
+        <button id="export" title="Download the current view as SVG">Export SVG</button>
+    </div>
+</nav>
+
+<main>
+    <section id="stagearea">
+    <div id="caption"></div>
+    <div id="canvas" class="noaxes">
+        <div id="corner"></div>
+        <svg id="topAxis" class="ruler" aria-hidden="true"></svg>
+        <svg id="leftAxis" class="ruler" aria-hidden="true"></svg>
+        <div id="plot">
+        <div class="empty">
+            <p><strong>Open a built predecoder</strong></p>
+            <p>Pick or drop an instance folder, e.g. <code>arqade/codes/surface_code/[[25,1,5]]</code>,
+               or its <code>primitives.json</code>.
+               A folder holding several instances lets you switch between them.</p>
+            <p>Builds on a remote machine (e.g. over VS Code Remote): run
+               <code>python docs/viz/serve.py</code> there, forward its port, and open the URL it prints.</p>
+            <p class="hint">Files are read in your browser. Nothing is uploaded.</p>
+        </div>
+        </div>
+    </div>
+    </section>
+    <aside id="info">
+        <h3>Details</h3>
+        <p class="hint">Hover over or click part of the diagram to see its details here.</p>
+    </aside>
+    <aside id="help" aria-label="How to read it">
+        <div class="help-head">
+            <h3>How to read it</h3>
+            <button id="helpClose" aria-label="Close help" title="Close (?)">×</button>
+        </div>
+        <p><b>Registers</b>: every syndrome bit of the two-round window and every observable, flowing
+           through the stage registers. Dots mark the bits a stage's primitives check; ⊕ marks the observables it toggles.</p>
+        <p><b>Primitives</b>: each primitive fires when all the bits it checks are 1, then clears them and
+           toggles its observables.</p>
+        <p><b>Gates</b>: one stage as AND trees, clearing XORs and observable XOR trees. Click a gate to expand it.</p>
+        <p><b>Stage ruler</b> (top): click a stage number to collapse it, shift-click another to collapse
+           the range between, click a class band to collapse or expand its stages, double-click a band to
+           collapse every other stage. Click a collapsed block to expand it.</p>
+        <p><b>Find</b>: <code>c5</code> highlights slot 5 of the curr round (<code>p5</code>: prev round,
+           <code>o2</code>: observable 2), <code>#12</code> finds primitive 12, <code>s4</code> opens stage 4's gates.</p>
+        <p><b>Selecting</b>: click a primitive to highlight it and the observables it toggles; click an
+           observable (its wire, its name in the ruler, or a ⊕) to highlight only the primitives that toggle it;
+           click a syndrome wire to highlight the primitives that check it. Click again, or press Esc, to clear.
+           Switching to Gates keeps the selection and opens the first stage it touches.</p>
+        <p class="hint">Hover for details · double-click a stage to open its gates · drag to pan · scroll to zoom.
+           Press ? or the Help button to show or hide this panel.</p>
+    </aside>
+</main>
+<footer id="status" role="status"></footer>
+
+<script src="js/netlist.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

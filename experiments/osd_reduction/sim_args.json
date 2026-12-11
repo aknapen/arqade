@@ -1,0 +1,9 @@
+{
+    "code_name": "bb_code",
+    "code_instances": [[72,12,6]],
+    "error_rates": [0.0001, 0.001, 0.01],
+    "noise_model": "si1000",
+    "num_shots": 100000,
+    "output_dir": "stats/exp/",
+    "sim_id": 0
+}

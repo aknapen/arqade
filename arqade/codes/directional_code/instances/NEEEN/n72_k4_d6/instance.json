@@ -1,0 +1,16 @@
+{
+  "word": "NEEEN",
+  "v1": [
+    18,
+    0
+  ],
+  "v2": [
+    0,
+    8
+  ],
+  "layout": 1,
+  "rounds": 6,
+  "basis": "X",
+  "stored_noise": "SI1000, p = 1e-3",
+  "source": "circuits/weight5/NEEEN/noisy/d6_r6_p-3_0_bX_v1=18_0_v2=0_8_LAYOUT1.stim"
+}

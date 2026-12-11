@@ -1,0 +1,9 @@
+{
+ "format": 1,
+ "circuit_sha256": "32b576c724fe7640d028977b57d4de051ceaf13587a14955f86306eece310308",
+ "num_qubits": 81,
+ "num_syndromes": 40,
+ "circuit_variant": null,
+ "observables": [[8, 17, 26, 35, 44, 53, 62, 71, 80]],
+ "layout": null
+}

@@ -1,0 +1,197 @@
+:root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --page: #f9f9f9;
+    --ink: #191919;
+    --ink2: #666666;
+    --wire: #c2c2c2;
+    --reg: #e7e7e7;
+    --border: rgba(11, 11, 11, 0.12);
+    --hover: rgba(11, 11, 11, 0.04);
+    --accent: #257de0;
+    --error: #dc3c3d;
+    --collapsed: #ededed;
+    --collapsedhover: #dcdcdc;
+    --k0: #257de0; --k1: #f47230; --k2: #00b894; --k3: #f2a600;
+    --k4: #ee7fac; --k5: #008a17; --k6: #6a4ce2; --k7: #ec4647; --kx: #8a8a8a;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --surface: #191919;
+        --page: #0b0b0b;
+        --ink: #efefef;
+        --ink2: #9c9c9c;
+        --wire: #474747;
+        --reg: #303030;
+        --border: rgba(255, 255, 255, 0.12);
+        --hover: rgba(255, 255, 255, 0.05);
+        --accent: #338ced;
+        --collapsed: #2a2a2a;
+        --collapsedhover: #353535;
+        --k0: #338ced; --k1: #e76624; --k2: #00a888; --k3: #d28e05;
+        --k4: #e24d8b; --k5: #0aac23; --k6: #9887ef; --k7: #eb6263; --kx: #7a7a7a;
+    }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--page);
+}
+
+header {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+.load { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#summary { color: var(--ink2); }
+
+.toolbar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 6px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+body:not(.loaded) .toolbar { opacity: 0.45; pointer-events: none; }
+.group { display: flex; align-items: center; gap: 6px; color: var(--ink2); }
+.group.right { margin-left: auto; }
+.tabs { gap: 0; }
+.tabs button { border-radius: 0; }
+.tabs button:first-child { border-radius: 6px 0 0 6px; }
+.tabs button:last-child { border-radius: 0 6px 6px 0; }
+.tabs button + button { border-left: none; }
+.tabs button.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+button, .btn, select, input[type=number], input[type=search] {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 9px;
+}
+button, .btn { cursor: pointer; }
+button:hover, .btn:hover { background: var(--hover); }
+.btn.primary { border-color: var(--accent); color: var(--accent); }
+input[type=number] { width: 64px; }
+input[type=search] { width: 220px; }
+[hidden] { display: none !important; }
+
+main { display: grid; grid-template-columns: 1fr 280px; min-height: 0; position: relative; }
+#stagearea { display: grid; grid-template-rows: auto 1fr; min-height: 0; min-width: 0; }
+
+/* Caption: title, legend and notes, outside the zoomable figure */
+#caption {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+    padding: 6px 12px; min-height: 30px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+#caption:empty { display: none; }
+.cap-title { font-weight: 600; }
+.cap-sub, .cap-note { color: var(--ink2); }
+.cap-note { font-size: 13px; }
+.legend { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
+.legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+
+/* The figure with its rulers: corner | top ruler / left ruler | plot */
+#canvas {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    grid-template-rows: 72px 1fr;
+    min-height: 0; min-width: 0;
+    background: var(--surface);
+    cursor: grab;
+    user-select: none;
+}
+#canvas.noaxes { grid-template-columns: 0 1fr; grid-template-rows: 0 1fr; }
+#canvas.noaxes .ruler, #canvas.noaxes #corner { display: none; }
+#canvas.panning { cursor: grabbing; }
+#canvas.dragover { outline: 2px dashed var(--accent); outline-offset: -8px; }
+/* Explicit areas: hidden rulers leave the grid flow, which must not move the plot */
+#corner { grid-area: 1 / 1; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+#topAxis { grid-area: 1 / 2; }
+#leftAxis { grid-area: 2 / 1; }
+#plot { grid-area: 2 / 2; }
+.ruler { width: 100%; height: 100%; overflow: hidden; background: var(--surface); }
+#topAxis { border-bottom: 1px solid var(--border); }
+#leftAxis { border-right: 1px solid var(--border); }
+#plot { position: relative; overflow: hidden; min-height: 0; min-width: 0; }
+#plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.ruler text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.ax-t { fill: var(--ink); cursor: pointer; }
+.ax-t2 { fill: var(--ink2); }
+.ax-ln { stroke: var(--ink2); stroke-width: 1; fill: none; }
+.ax-band { cursor: pointer; }
+.ax-band:hover { opacity: 0.75; }
+.ax-col { fill: transparent; cursor: pointer; }
+.ax-col:hover { fill: var(--hover); }
+.ax-col.collapsed { fill: var(--collapsed); }
+.ax-col + text { pointer-events: none; }
+.ax-row { fill: var(--ink2); cursor: pointer; }
+.ax-row.obs { fill: var(--ink); }
+.ax-row:hover { fill: var(--accent); }
+.ax-row.sel { fill: var(--accent); font-weight: 600; }
+.kf0 { fill: var(--k0); } .kf1 { fill: var(--k1); } .kf2 { fill: var(--k2); } .kf3 { fill: var(--k3); }
+.kf4 { fill: var(--k4); } .kf5 { fill: var(--k5); } .kf6 { fill: var(--k6); } .kf7 { fill: var(--k7); }
+.kfx { fill: var(--kx); }
+.empty {
+    max-width: 520px; margin: 12vh auto; padding: 24px;
+    border: 1px dashed var(--border); border-radius: 10px;
+    color: var(--ink2); text-align: center; cursor: default;
+}
+.empty strong { color: var(--ink); font-size: 15px; }
+
+#info {
+    overflow: auto; padding: 12px 16px;
+    border-left: 1px solid var(--border);
+    background: var(--page);
+}
+#info h3 { font-size: 13px; margin: 4px 0 8px; }
+#info p { margin: 0 0 8px; color: var(--ink2); }
+#info dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; }
+#info dt { color: var(--ink2); }
+#info dd { margin: 0; overflow-wrap: anywhere; }
+.hint { color: var(--ink2); font-size: 12px; }
+
+/* How to read it: a panel over the right of the diagram, beside the details */
+.help-btn { margin-left: auto; }
+.help-btn.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+#help {
+    position: absolute; top: 0; bottom: 0; right: 280px; z-index: 5;
+    width: min(360px, 70%); overflow: auto; padding: 12px 16px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: -6px 0 16px rgba(0, 0, 0, 0.12);
+}
+#help[hidden] { display: none; }
+.help-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.help-head h3 { font-size: 13px; margin: 4px 0 8px; }
+#helpClose { border: none; background: none; font-size: 18px; line-height: 1; padding: 2px 6px; }
+#help p { margin: 0 0 8px; color: var(--ink2); }
+#help b { color: var(--ink); }
+code { font-size: 12px; }
+
+footer {
+    padding: 4px 16px; min-height: 24px;
+    color: var(--ink2);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+footer.error { color: var(--error); }
+
+@media (max-width: 900px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    #info { border-left: none; border-top: 1px solid var(--border); max-height: 30vh; }
+    #help { right: 0; }
+}

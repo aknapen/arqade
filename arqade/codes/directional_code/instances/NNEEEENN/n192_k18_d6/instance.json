@@ -1,0 +1,16 @@
+{
+  "word": "NNEEEENN",
+  "v1": [
+    24,
+    0
+  ],
+  "v2": [
+    0,
+    16
+  ],
+  "layout": 1,
+  "rounds": 6,
+  "basis": "X",
+  "stored_noise": "SI1000, p = 1e-3",
+  "source": "circuits/weight8/NNEEEENN/noisy/d6_r6_p-3_0_bX_v1=24_0_v2=0_16_LAYOUT1.stim"
+}

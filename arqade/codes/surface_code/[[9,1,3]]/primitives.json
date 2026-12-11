@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "about": "Each predecoding primitive once: the (window round, slot) syndromes it checks, the observables it flips, its class and its priority. 'classes' lists them by class in the order software Arqade applies them; 'pipeline' (hardware Arqade) gives each stage's primitives, and 'window_masks' the window classes (window index mod period) each of them runs in, parallel to 'pipeline'.",
+ "primitives": [
+  {"syndromes": [[0, 0], [1, 0]], "observables": [], "class": "time_like", "priority": 0},
+  {"syndromes": [[0, 3], [1, 3]], "observables": [], "class": "time_like", "priority": 0},
+  {"syndromes": [[0, 1], [1, 1]], "observables": [], "class": "time_like", "priority": 0},
+  {"syndromes": [[0, 2], [1, 2]], "observables": [], "class": "time_like", "priority": 0},
+  {"syndromes": [[1, 1], [1, 2]], "observables": [], "class": "bulk_space_like", "priority": 0},
+  {"syndromes": [[1, 2], [1, 3]], "observables": [], "class": "bulk_space_like", "priority": 0},
+  {"syndromes": [[1, 0], [1, 1]], "observables": [], "class": "bulk_space_like", "priority": 0},
+  {"syndromes": [[0, 1], [1, 2]], "observables": [], "class": "spacetime_like", "priority": 0},
+  {"syndromes": [[0, 2], [1, 3]], "observables": [], "class": "spacetime_like", "priority": 0},
+  {"syndromes": [[0, 0], [1, 1]], "observables": [], "class": "spacetime_like", "priority": 0},
+  {"syndromes": [[0, 1], [1, 3]], "observables": [], "class": "hook_like", "priority": 0},
+  {"syndromes": [[0, 0], [1, 2]], "observables": [], "class": "hook_like", "priority": 0},
+  {"syndromes": [[0, 2]], "observables": [0], "class": "subset", "priority": 0},
+  {"syndromes": [[0, 0]], "observables": [0], "class": "subset", "priority": 0},
+  {"syndromes": [[0, 3]], "observables": [], "class": "subset", "priority": 0},
+  {"syndromes": [[0, 1]], "observables": [], "class": "subset", "priority": 0}
+ ],
+ "classes": {"time_like": [0, 1, 2, 3], "bulk_space_like": [4, 5, 6], "spacetime_like": [7, 8, 9], "hook_like": [10, 11], "subset": [12, 13, 14, 15]},
+ "pipeline": [[0, 1, 2, 3], [5, 6], [4], [7, 8, 9], [10, 11], [12, 13, 14, 15]],
+ "window_masks": null
+}

@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arqade"
+version = "0.1.0"
+description = "Arqade: a code-agnostic hardware predecoder for qLDPC codes"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Alexander Knapen", email = "aknapen@umich.edu" }]
+
+# Everything imported by the `arqade` package itself, including the code
+# generators that `build_predecoder()` dispatches to. Floors are the versions
+# this code has actually been run against; qLDPC is pinned because the builder
+# depends on its internal circuit/bookkeeping API, which moves between releases.
+dependencies = [
+    "numpy>=2.2.6",
+    "scipy>=1.16.2",
+    "stim>=1.15.0",
+    "numba>=0.61.2",
+    "networkx>=3.5",
+    "z3-solver>=4.15.3.0",
+    "sympy>=1.14.0",
+    "qLDPC==0.2.4",
+    "galois>=0.4.6",
+    "igraph>=1.0.0",
+]
+
+[project.optional-dependencies]
+# Only needed to run the scripts under experiments/, not to build or run a
+# predecoder.
+#
+# The experiments also need RelayBP, which is deliberately not listed: they use
+# the fork in the relay/ submodule (it records statistics the relay_reduction
+# experiment needs), not the relay-bp release on PyPI. Install it alongside
+# with `pip install -e relay/`.
+experiments = [
+    "PyMatching>=2.3.0",
+    "stimbposd>=0.1.0",
+]
+# Only needed for the GPU engine of the experiments (--engine gpu) and
+# arqade.gpu's CUDA-Q QEC decoder plugin: Linux with an NVIDIA GPU. These are
+# the CUDA 13 builds, which need NVIDIA driver r580 or newer; for CUDA 12,
+# install cudaq-qec-cu12 and cupy-cuda12x instead.
+gpu = [
+    "cudaq-qec>=0.8.1",
+    "cupy-cuda13x>=13.6.0",
+]
+
+[project.scripts]
+arqade-build-predecoder = "arqade.build_predecoder:main"
+arqade-gen-rtl = "arqade.rtl.gen_arqade:main"
+
+[tool.setuptools]
+# Explicit, because auto-discovery cannot tell what to do with this repo: the
+# vendored `relay/` submodule has its own build, and the per-instance output
+# directories under arqade/codes/ (`[[n,k,d]]/`) would otherwise be swept up.
+packages = [
+    "arqade",
+    "arqade.codes",
+    "arqade.codes.bb_code",
+    "arqade.codes.color_code",
+    "arqade.codes.directional_code",
+    "arqade.codes.directional_tile_code",
+    "arqade.codes.directional_tile_code_hex",
+    "arqade.codes.gb_code",
+    "arqade.codes.rqt_code",
+    "arqade.codes.surface_code",
+    "arqade.codes.vine_code",
+    "arqade.sim",
+    "arqade.gpu",
+    "arqade.rtl",
+    "arqade.rtl.tb",
+]
+
+[tool.setuptools.package-data]
+# Precomputed check matrices these two code generators load relative to
+# __file__. Irrelevant to an editable install, required for a wheel.
+"arqade.codes.rqt_code" = ["*.pkl"]
+# The published directional tile code circuits and matrices
+"arqade.codes.directional_tile_code" = ["instances/*/*/*/*"]
+# The published directional code circuits and their metadata
+"arqade.codes.directional_code" = ["instances/*/*/*"]
+# The published vine code circuits
+"arqade.codes.vine_code" = ["instances/*/*/*.stim"]
+# The RTL primitive, testbench and their scripts
+"arqade.rtl" = ["*.sv", "*.sh", "README.md"]
+"arqade.rtl.tb" = ["*.sv", "*.sh"]
