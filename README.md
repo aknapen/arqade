@@ -99,6 +99,10 @@ This is enough to build predecoders and run them from Python. For running experi
 pip install -e ".[experiments]" -e relay/
 ```
 
+The RelayBP fork is written in Rust and compiled during installation, so it needs a Rust
+toolchain (`cargo`). Install one with [rustup](https://rustup.rs) if `cargo --version` fails;
+on a cluster, a `rust` module may provide it.
+
 For the GPU engine (Linux, NVIDIA GPU, driver r580 or newer), also add the `gpu` extra,
 which installs CUDA-Q QEC and CuPy (about 2.4 GB). For a CUDA 12 driver, install
 `cudaq-qec-cu12` and `cupy-cuda12x` instead.

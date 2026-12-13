@@ -54,27 +54,26 @@ gpu = [
 arqade-build-predecoder = "arqade.build_predecoder:main"
 arqade-gen-rtl = "arqade.rtl.gen_arqade:main"
 
-[tool.setuptools]
-# Explicit, because auto-discovery cannot tell what to do with this repo: the
-# vendored `relay/` submodule has its own build, and the per-instance output
-# directories under arqade/codes/ (`[[n,k,d]]/`) would otherwise be swept up.
-packages = [
+[tool.setuptools.packages.find]
+# Only these, because plain discovery cannot tell what to do with this repo:
+# the vendored `relay/` submodule has its own build, and the per-instance
+# build directories under arqade/codes/ (`[[n,k,d]]/`) would be swept up.
+# The published circuits' folders (`instances/...`) hold only data, but their
+# names make them importable, so they are listed too: setuptools warns about
+# data in an importable folder that is not a package.
+include = [
     "arqade",
-    "arqade.codes",
-    "arqade.codes.bb_code",
-    "arqade.codes.color_code",
-    "arqade.codes.directional_code",
-    "arqade.codes.directional_tile_code",
-    "arqade.codes.directional_tile_code_hex",
-    "arqade.codes.gb_code",
-    "arqade.codes.rqt_code",
-    "arqade.codes.surface_code",
-    "arqade.codes.vine_code",
     "arqade.sim",
     "arqade.gpu",
     "arqade.rtl",
     "arqade.rtl.tb",
+    "arqade.codes",
+    "arqade.codes.*_code",
+    "arqade.codes.*_code_hex",
+    "arqade.codes.*.instances",
+    "arqade.codes.*.instances.*",
 ]
+namespaces = true
 
 [tool.setuptools.package-data]
 # Precomputed check matrices these two code generators load relative to
